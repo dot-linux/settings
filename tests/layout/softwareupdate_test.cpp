@@ -89,7 +89,6 @@ struct SoftwareUpdatePageTest : ::testing::Test
 {
     void SetUp() override
     {
-        SoftwareUpdate::setPackageKitBus(base::dbus::Connection::session());
         service = std::make_unique<FakeService>();
     }
 
@@ -97,7 +96,6 @@ struct SoftwareUpdatePageTest : ::testing::Test
     {
         settingsWindow.reset();
         service.reset();
-        SoftwareUpdate::setPackageKitBus(nullptr);
     }
 
     void openWindow()
@@ -141,7 +139,6 @@ struct SoftwareUpdatePageTest : ::testing::Test
 
 TEST_F(SoftwareUpdatePageTest, TheButtonsCentreOnTheirLines)
 {
-    ASSERT_TRUE(service->ownPackageKit());
     ASSERT_TRUE(openPage());
     ASSERT_TRUE(shows("2 updates available"));
     // The check button follows the list title's text, centred on its line.

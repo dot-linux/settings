@@ -60,11 +60,6 @@ public:
     void cancel();
     void restart();
 
-    // Where the page looks for PackageKit: the system bus, unless a test
-    // put its own.
-    static dot::base::dbus::Connection* packageKitBus();
-    static void setPackageKitBus(dot::base::dbus::Connection* bus);
-
     dot::base::Signal<> changed;
 
 private:

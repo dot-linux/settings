@@ -41,7 +41,6 @@ struct SoftwareUpdatePageTest : ::testing::Test
 {
     void SetUp() override
     {
-        SoftwareUpdate::setPackageKitBus(base::dbus::Connection::session());
         service = std::make_unique<FakeService>();
     }
 
@@ -49,7 +48,6 @@ struct SoftwareUpdatePageTest : ::testing::Test
     {
         scenario.reset();
         service.reset();
-        SoftwareUpdate::setPackageKitBus(nullptr);
     }
 
     TestDriver& driver() { return scenario->driver; }
@@ -81,15 +79,8 @@ struct SoftwareUpdatePageTest : ::testing::Test
 
 } // namespace
 
-TEST_F(SoftwareUpdatePageTest, WithoutPackageKitThereIsNoPage)
-{
-    scenario.emplace("general");
-    EXPECT_TRUE(waitFor([&] { return driver().shows("general:language") && !inGeneral(); }));
-}
-
 TEST_F(SoftwareUpdatePageTest, InstallsAndSuggestsARestart)
 {
-    ASSERT_TRUE(service->ownPackageKit());
     ASSERT_TRUE(openPage());
     ASSERT_TRUE(showsTitle("2 updates available"));
     EXPECT_TRUE(driver().shows("softwareupdate:list"));
@@ -181,7 +172,6 @@ TEST_F(SoftwareUpdatePageTest, ShowsTheApplicationsIcons)
         {"telegram-desktop", "5.7.2+ds-2~bpo13+2", "fast and secure messaging application"},
         {"tzdata", "2026f-0+deb13u1", "time zone and daylight-saving time data"},
     };
-    ASSERT_TRUE(service->ownPackageKit());
     ASSERT_TRUE(openPage());
     ASSERT_TRUE(showsTitle("4 updates available"));
     const auto icon = [&](const std::string& package) {
@@ -200,7 +190,6 @@ TEST_F(SoftwareUpdatePageTest, ShowsTheApplicationsIcons)
 
 TEST_F(SoftwareUpdatePageTest, ExplainsEachState)
 {
-    ASSERT_TRUE(service->ownPackageKit());
     service->state = "checking";
     ASSERT_TRUE(openPage());
     ASSERT_TRUE(showsTitle("Checking for updates…"));

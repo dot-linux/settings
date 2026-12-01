@@ -12,7 +12,7 @@
 #include "base/desktop_entry.h"
 #include "base/i18n.h"
 #include "base/signal.h"
-#include "dot/packagekit/updates.h"
+#include "pages/input/availability.h"
 #include "pages/softwareupdate/softwareupdate.h"
 #include "ui/button.h"
 #include "ui/color_mixer.h"
@@ -373,27 +373,15 @@ private:
     std::unique_ptr<ConfirmDialog> m_confirm;
 };
 
-// The page is there while PackageKit is on the system bus or can be
-// started there.
-class PackageKitWatch : public AvailabilityWatch
-{
-public:
-    explicit PackageKitWatch(AvailabilityCallback callback)
-        : m_availability(SoftwareUpdate::packageKitBus(), std::move(callback))
-    {
-    }
-
-private:
-    packagekit::Availability m_availability;
-};
-
 } // namespace
 
 static const PageRegistration registration(
         "softwareupdate",
         [](SettingsWindow& window) -> std::unique_ptr<Page> { return std::make_unique<SoftwareUpdatePage>(window); },
         [](SettingsWindow&, AvailabilityCallback callback) -> std::unique_ptr<AvailabilityWatch> {
-            return std::make_unique<PackageKitWatch>(std::move(callback));
+            // The updates come from dot-update through the session's service, which
+            // shows its own error when it cannot work.
+            return answerOnce(true, std::move(callback));
         });
 
 } // namespace settings

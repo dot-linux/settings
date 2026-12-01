@@ -18,8 +18,8 @@ namespace settings::testing {
 
 using UpdateEntry = std::tuple<std::string, std::string, std::string>;
 
-// dot-services' software update object, and PackageKit's name when
-// the test wants it, on a connection of their own on the test's session bus.
+// dot-services' software update object, on a connection of their own on the
+// test's session bus.
 class FakeService
 {
 public:
@@ -42,8 +42,6 @@ public:
         EXPECT_TRUE(m_object->publish());
         EXPECT_TRUE(m_bus->requestName("org.dot.Services"));
     }
-
-    bool ownPackageKit() { return m_bus->requestName("org.freedesktop.PackageKit"); }
 
     void change()
     {

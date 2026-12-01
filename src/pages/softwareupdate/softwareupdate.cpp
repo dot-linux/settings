@@ -14,7 +14,6 @@ static constexpr const char* kService = "org.dot.Services";
 static constexpr const char* kPath = "/org/dot/Services/SoftwareUpdate";
 static constexpr const char* kInterface = "org.dot.Services.SoftwareUpdate";
 
-static dbus::Connection* s_packageKitBus = nullptr;
 
 static SoftwareUpdate::State stateFromName(const std::string& name)
 {
@@ -67,22 +66,12 @@ void SoftwareUpdate::restart()
     m_service.send("restart");
 }
 
-dbus::Connection* SoftwareUpdate::packageKitBus()
-{
-    return s_packageKitBus ? s_packageKitBus : dbus::Connection::system();
-}
-
-void SoftwareUpdate::setPackageKitBus(dbus::Connection* bus)
-{
-    s_packageKitBus = bus;
-}
-
 void SoftwareUpdate::reload()
 {
     m_reload = m_service.getAllAsync([this](const dbus::Reply& reply) {
         if (const auto properties = reply.value<dbus::VariantMap>())
             apply(*properties);
-        // A service that has not found PackageKit looks for it again when asked to check.
+        // A service that has not listed the updates yet is asked to check.
         if (m_state == State::Unknown)
             check();
     });
