@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 60" width="128" height="60">
-  <title>Dot</title>
-  <defs>
-    <linearGradient id="dot" gradientUnits="userSpaceOnUse" x1="64" y1="52" x2="64" y2="8">
-      <stop offset="0" stop-color="#ff6a3d"/>
-      <stop offset="1" stop-color="#ffb347"/>
-    </linearGradient>
-  </defs>
-  <circle cx="64" cy="30" r="22" fill="url(#dot)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 72" width="140" height="72"><g transform="translate(38.000 4) scale(0.12500)"><circle cx="256" cy="256" r="234" fill="none" stroke="#0A192F" stroke-width="24"/><circle cx="256" cy="256" r="212" fill="none" stroke="#0A192F" stroke-width="14"/><circle cx="256" cy="256" r="194" fill="none" stroke="#0A192F" stroke-width="7"/></g></svg>
