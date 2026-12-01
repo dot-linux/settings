@@ -44,7 +44,7 @@ public:
         brand->setLayoutHints(brandHints);
         Picture* logo = brand->addChild<Picture>(dataPath("images/logo.svg"));
         logo->setTint(ColorRecipe(ColorId::Text));
-        logo->setLayoutHints({.preferredWidth = 140, .preferredHeight = 72,
+        logo->setLayoutHints({.preferredWidth = 96, .preferredHeight = 96,
                               .horizontalAlignment = Alignment::Center, .verticalAlignment = Alignment::Start});
         Label* name = brand->addChild<Label>("Dot");
         name->setFontSize(metrics::points(22));
