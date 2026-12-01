@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Dot contributors
+// SPDX-FileCopyrightText: 2026 Dot
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include <memory>
