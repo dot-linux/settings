@@ -2,8 +2,6 @@
 
 The System Settings application for Dot Desktop.
 
-<img src="screenshots/settings.png" alt="Settings" width="937">
-
 ## Dependencies
 
 Settings is built on [dot-toolkit](https://github.com/dot-linux/dot-toolkit)
