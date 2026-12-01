@@ -32,7 +32,7 @@ public:
         : Page(window, tr("General"))
     {
         const std::vector<std::vector<std::string>> groups = {
-            {"about", "softwareupdate"},
+            {"about", "softwareupdate", "systemprotection"},
             {"datetime", "language"},
             {"defaultapps"},
         };

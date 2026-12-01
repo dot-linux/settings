@@ -107,6 +107,10 @@ static std::vector<PageInfo> makePages()
          .icon = "softwareupdate.svg", .iconColor = Color::rgb(0x999999),
          .keywords = trNoop("updates, upgrade, packages, security, install, restart"),
          .parentId = "general"});
+    add({.id = "systemprotection", .name = "systemprotection", .title = trNoop("System Protection"), .icon = "lock",
+         .iconColor = Color::rgb(0x34C759),
+         .keywords = trNoop("read-only, immutable, lock, unlock, system files, protection, rollback"),
+         .parentId = "general"});
     add({.id = "vpn", .name = "vpn", .title = trNoop("VPN"), .icon = "network-vpn",
          .iconColor = Color::rgb(0x48484C), .keywords = trNoop("VPN, WireGuard, OpenVPN, tunnel, network"),
          .parentId = "network"});
