@@ -1,13 +1,13 @@
 # Settings
 
-The System Settings application for Cutefish Desktop.
+The System Settings application for Dot Desktop.
 
 <img src="screenshots/settings.png" alt="Settings" width="937">
 
 ## Dependencies
 
-Settings is built on [cutefish-toolkit](https://github.com/cutefishos/cutefish-toolkit)
-and the clients of [cutefish-framework](https://github.com/cutefishos/cutefish-framework);
+Settings is built on [dot-toolkit](https://github.com/dot-linux/dot-toolkit)
+and the clients of [dot-framework](https://github.com/dot-linux/dot-framework);
 install those first.
 
 Arch/Manjaro Dependencies:

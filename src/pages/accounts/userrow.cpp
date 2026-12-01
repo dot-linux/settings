@@ -8,7 +8,7 @@
 
 #include "base/i18n.h"
 #include "base/transform.h"
-#include "cutefish/accounts/account_picture.h"
+#include "dot/accounts/account_picture.h"
 #include "ui/animation.h"
 #include "ui/cell_layout.h"
 #include "ui/image_view.h"
@@ -20,9 +20,9 @@
 #include "widgets/iconbutton.h"
 #include "widgets/metrics.h"
 
-using namespace cutefish;
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
+using namespace dot;
+using namespace dot::ui;
+using dot::i18n::tr;
 
 namespace settings {
 

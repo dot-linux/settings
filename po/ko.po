@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: cutefish-settings\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Project-Id-Version: dot-settings\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-23 18:28+0800\n"
 "PO-Revision-Date: 2026-11-13 15:22+0800\n"
 "Last-Translator: \n"
@@ -141,8 +141,8 @@ msgid "Pointer acceleration curve"
 msgstr "포인터 가속 곡선"
 
 #: src/pages/about/licensespage.cpp
-msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/cutefishos/cutefish-compositor."
-msgstr "포인터 가속 곡선의 소스 코드는 Apple Public Source License 2.0에 따라 https://github.com/cutefishos/cutefish-compositor에서 제공됩니다."
+msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/dot-linux/dot-compositor."
+msgstr "포인터 가속 곡선의 소스 코드는 Apple Public Source License 2.0에 따라 https://github.com/dot-linux/dot-compositor에서 제공됩니다."
 
 #: src/pages/accounts/accountspage.cpp src/window/pagelist.cpp
 msgid "Users"
@@ -1230,8 +1230,8 @@ msgid "Lock Screen"
 msgstr "화면 잠금"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
-msgid "Hot corners are managed by the Cutefish compositor, which is not running."
-msgstr "핫 코너는 Cutefish 컴포지터가 관리하지만 컴포지터가 실행 중이 아닙니다."
+msgid "Hot corners are managed by the Dot compositor, which is not running."
+msgstr "핫 코너는 Dot 컴포지터가 관리하지만 컴포지터가 실행 중이 아닙니다."
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Top left"
@@ -1268,8 +1268,8 @@ msgid "Input method"
 msgstr "입력기"
 
 #: src/pages/keyboard/keyboardpage.cpp
-msgid "Input methods can only be selected in a Cutefish Wayland session."
-msgstr "입력기는 Cutefish Wayland 세션에서만 선택할 수 있습니다."
+msgid "Input methods can only be selected in a Dot Wayland session."
+msgstr "입력기는 Dot Wayland 세션에서만 선택할 수 있습니다."
 
 #: src/pages/keyboard/keyboardpage.cpp
 msgid "The selected input method is not running."
@@ -2039,8 +2039,8 @@ msgid "Computer control"
 msgstr "컴퓨터 제어"
 
 #: src/pages/privacy/privacypage.cpp
-msgid "Computer control is managed by the Cutefish compositor, which is not running."
-msgstr "컴퓨터 제어는 Cutefish 컴포지터가 관리하지만 컴포지터가 실행 중이 아닙니다."
+msgid "Computer control is managed by the Dot compositor, which is not running."
+msgstr "컴퓨터 제어는 Dot 컴포지터가 관리하지만 컴포지터가 실행 중이 아닙니다."
 
 #: src/pages/privacy/privacypage.cpp
 msgid "No apps are allowed to control this computer without asking."
@@ -2438,8 +2438,8 @@ msgid "The shortcut could not be changed."
 msgstr "단축키를 변경할 수 없습니다."
 
 #: src/pages/shortcuts/shortcutspage.cpp
-msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
-msgstr "키보드 단축키는 Cutefish 컴포지터가 관리하지만 컴포지터가 실행 중이 아닙니다."
+msgid "Keyboard shortcuts are managed by the Dot compositor, which is not running."
+msgstr "키보드 단축키는 Dot 컴포지터가 관리하지만 컴포지터가 실행 중이 아닙니다."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2863,7 +2863,7 @@ msgid "license, copyright, source code, open source"
 msgstr "라이선스, 저작권, 소스 코드, 오픈 소스"
 
 #: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: dot-settings.desktop
 msgid "Settings"
 msgstr "설정"
 

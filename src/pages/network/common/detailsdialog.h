@@ -10,14 +10,14 @@
 #include <vector>
 
 #include "base/signal.h"
-#include "cutefish/networkmanager/network_model.h"
+#include "dot/networkmanager/network_model.h"
 
-namespace cutefish::networkmanager {
+namespace dot::networkmanager {
 class ConnectionSettings;
 class Handler;
 }
 
-namespace cutefish::ui {
+namespace dot::ui {
 class ColumnLayout;
 class DialogButton;
 class DialogWindow;
@@ -49,21 +49,21 @@ public:
 
     // A saved network is followed by its connection, others by name.
     DetailsDialog(SettingsWindow& window, NetworkList& list, Kind kind,
-                  const cutefish::networkmanager::NetworkItem& item);
+                  const dot::networkmanager::NetworkItem& item);
     ~DetailsDialog();
 
     DetailsDialog(const DetailsDialog&) = delete;
     DetailsDialog& operator=(const DetailsDialog&) = delete;
 
     void show();
-    cutefish::ui::DialogWindow* dialog() const { return m_dialog.get(); }
+    dot::ui::DialogWindow* dialog() const { return m_dialog.get(); }
 
     std::function<void()> onClosed;
 
 private:
     class Content;
 
-    std::optional<cutefish::networkmanager::NetworkItem> find() const;
+    std::optional<dot::networkmanager::NetworkItem> find() const;
     void update();
     void showIpSettings(bool shown);
     void setSaved(bool saved);
@@ -74,29 +74,29 @@ private:
     Kind m_kind;
     std::string m_connectionPath;
     std::string m_ssid;
-    std::unique_ptr<cutefish::networkmanager::Handler> m_handler;
-    std::unique_ptr<cutefish::networkmanager::ConnectionSettings> m_settings;
-    std::unique_ptr<cutefish::ui::DialogWindow> m_dialog;
-    cutefish::base::Subscription m_subscription;
-    cutefish::networkmanager::NetworkItem m_row;
+    std::unique_ptr<dot::networkmanager::Handler> m_handler;
+    std::unique_ptr<dot::networkmanager::ConnectionSettings> m_settings;
+    std::unique_ptr<dot::ui::DialogWindow> m_dialog;
+    dot::base::Subscription m_subscription;
+    dot::networkmanager::NetworkItem m_row;
     bool m_found = false;
     bool m_saved = false;
     bool m_ipSettingsShown = false;
 
     Content* m_content = nullptr;
-    cutefish::ui::ColumnLayout* m_details = nullptr;
-    cutefish::ui::ColumnLayout* m_savedCard = nullptr;
+    dot::ui::ColumnLayout* m_details = nullptr;
+    dot::ui::ColumnLayout* m_savedCard = nullptr;
     SwitchRow* m_autoConnect = nullptr;
     InfoRow* m_wifiType = nullptr;
     InfoRow* m_security = nullptr;
     InfoRow* m_signal = nullptr;
-    cutefish::ui::ColumnLayout* m_addressCard = nullptr;
+    dot::ui::ColumnLayout* m_addressCard = nullptr;
     InfoRow* m_ipv4 = nullptr;
     InfoRow* m_ipv6 = nullptr;
     InfoRow* m_mac = nullptr;
     InfoRow* m_gateway = nullptr;
     InfoRow* m_dns = nullptr;
-    cutefish::ui::DialogButton* m_disconnect = nullptr;
+    dot::ui::DialogButton* m_disconnect = nullptr;
     ListRow* m_forget = nullptr;
     IpSettingsView* m_ipSettings = nullptr;
 };

@@ -20,9 +20,9 @@
 #include "widgets/colors.h"
 #include "widgets/metrics.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using namespace dot::ui;
+using dot::i18n::format;
+using dot::i18n::tr;
 
 namespace settings {
 
@@ -32,7 +32,7 @@ static constexpr double kMinimumThumbnailWidth = 128;
 // Between a thumbnail's box and its picture, where the selection ring goes.
 static constexpr double kThumbnailInset = 4;
 static constexpr double kCloseButtonSize = 20;
-// FishUI.Units.smallSpacing, a Button's top and bottom padding.
+// DotUI.Units.smallSpacing, a Button's top and bottom padding.
 static constexpr double kButtonPadding = 6;
 static constexpr double kSwatchSize = 32;
 static constexpr double kSwatchCell = 50;
@@ -169,7 +169,7 @@ public:
         requestLayout();
     }
 
-    // FishUI's Button keeps its top and bottom padding when the page zeroes
+    // DotUI's Button keeps its top and bottom padding when the page zeroes
     // the others.
     SizeF sizeHint() const override
     {
@@ -381,7 +381,7 @@ protected:
     void paint(Painter& painter) override
     {
         const Theme& theme = Theme::current();
-        // The picture's place, drawn as FishUI does a shape inset in its frame.
+        // The picture's place, drawn as DotUI does a shape inset in its frame.
         const RoundedShape picture{theme.bigRadius, kThumbnailInset, themeCorners()};
         if (m_addTile) {
             painter.drawRoundedRect(pictureRect(), picture, theme.alternateBackground);
@@ -717,7 +717,7 @@ ColorSwatches::ColorSwatches()
 void ColorSwatches::setCurrent(const std::string& color, bool colorSelected)
 {
     for (WallpaperSwatch* swatch : m_swatches)
-        swatch->setSelected(colorSelected && cutefish::base::strings::equalsIgnoreAsciiCase(swatch->name(), color));
+        swatch->setSelected(colorSelected && dot::base::strings::equalsIgnoreAsciiCase(swatch->name(), color));
 }
 
 SizeF ColorSwatches::sizeHint() const

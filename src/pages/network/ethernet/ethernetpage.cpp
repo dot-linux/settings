@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include "base/i18n.h"
-#include "cutefish/networkmanager/connections.h"
-#include "cutefish/networkmanager/handler.h"
+#include "dot/networkmanager/connections.h"
+#include "dot/networkmanager/handler.h"
 #include "pages/network/common/detailsdialog.h"
 #include "pages/network/common/networklist.h"
 #include "pages/network/common/rows.h"
@@ -20,9 +20,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
-namespace nm = cutefish::networkmanager;
+using namespace dot::ui;
+using dot::i18n::tr;
+namespace nm = dot::networkmanager;
 
 namespace settings::network {
 
@@ -142,7 +142,7 @@ private:
     NetworkList m_list;
     nm::EnabledConnections m_enabled;
     nm::Handler m_handler;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    std::vector<dot::base::Subscription> m_subscriptions;
     std::unique_ptr<DetailsDialog> m_details;
     Card* m_card;
     SwitchRow* m_switch;
@@ -178,7 +178,7 @@ private:
 
     NetworkList m_list;
     nm::EnabledConnections m_enabled;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    std::vector<dot::base::Subscription> m_subscriptions;
     AvailabilityCallback m_callback;
     bool m_reported = false;
     bool m_available = false;

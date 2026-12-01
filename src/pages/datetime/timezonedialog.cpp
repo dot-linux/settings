@@ -30,10 +30,10 @@
 #include "widgets/picture.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using namespace dot;
+using namespace dot::ui;
+using dot::i18n::format;
+using dot::i18n::tr;
 
 namespace settings {
 
@@ -106,7 +106,7 @@ protected:
     }
 };
 
-// The search box: FishUI's field in a pill, its fill see-through so it sits
+// The search box: DotUI's field in a pill, its fill see-through so it sits
 // lightly on the window; Up and Down move through the results, Return picks
 // and Escape closes them.
 // The field inside the search box, which draws the box's focus ring.

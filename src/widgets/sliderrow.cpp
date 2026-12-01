@@ -17,12 +17,12 @@
 #include "ui/theme.h"
 #include "widgets/metrics.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::trc;
+using namespace dot::ui;
+using dot::i18n::trc;
 
 namespace settings {
 
-// FishUI's slider handle, and how far it overhangs the visible track's ends.
+// DotUI's slider handle, and how far it overhangs the visible track's ends.
 static constexpr double kHandle = 22;
 static constexpr double kTrack = 4;
 static constexpr double kTrackInset = (kHandle - kTrack) / 2;
@@ -228,7 +228,7 @@ void RowSlider::layout()
 
 SliderRow::SliderRow(std::string text)
     : ListRow(std::move(text))
-    , m_settle(std::make_unique<cutefish::base::Timer>())
+    , m_settle(std::make_unique<dot::base::Timer>())
 {
     setInteractive(false);
     setMinimumRowHeight(metrics::controlRowHeight);

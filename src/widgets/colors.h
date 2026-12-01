@@ -12,7 +12,7 @@ namespace settings {
 // Settings' own colours, after the toolkit's; colors.cpp gives them for
 // each theme. Retune the look there rather than at the use sites.
 enum class SettingsColor : uint16_t {
-    SidebarBackground = uint16_t(cutefish::ui::ColorId::ApplicationFirst),
+    SidebarBackground = uint16_t(dot::ui::ColorId::ApplicationFirst),
     SidebarItemCurrent,
     SidebarSearch,
 
@@ -31,10 +31,10 @@ enum class SettingsColor : uint16_t {
     GraphProbe,
 };
 
-void addSettingsColors(cutefish::ui::ColorMixer& mixer, const cutefish::ui::Theme& theme);
+void addSettingsColors(dot::ui::ColorMixer& mixer, const dot::ui::Theme& theme);
 
 // Added before main by every program that names one of the colours.
 [[maybe_unused]] inline const bool settingsColorsAdded =
-    (cutefish::ui::ColorProvider::addMixer(addSettingsColors), true);
+    (dot::ui::ColorProvider::addMixer(addSettingsColors), true);
 
 } // namespace settings

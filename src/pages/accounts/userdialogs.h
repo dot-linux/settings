@@ -10,11 +10,11 @@
 #include "pages/accounts/passwordchanger.h"
 #include "widgets/formdialog.h"
 
-namespace cutefish::accounts {
+namespace dot::accounts {
 class AccountsManager;
 }
 
-namespace cutefish::ui {
+namespace dot::ui {
 class DialogButton;
 class TextField;
 }
@@ -45,12 +45,12 @@ private:
 
     std::unique_ptr<PasswordChanger> m_changer;
     Card* m_form;
-    cutefish::ui::TextField* m_current = nullptr;
-    cutefish::ui::TextField* m_password;
-    cutefish::ui::TextField* m_verify;
+    dot::ui::TextField* m_current = nullptr;
+    dot::ui::TextField* m_password;
+    dot::ui::TextField* m_verify;
     Footnote* m_error = nullptr;
-    cutefish::ui::DialogButton* m_cancel;
-    cutefish::ui::DialogButton* m_change;
+    dot::ui::DialogButton* m_cancel;
+    dot::ui::DialogButton* m_change;
 };
 
 // A new account: its name, password and type. Stays open, and refuses to
@@ -58,22 +58,22 @@ private:
 class AddUserDialog : public FormDialog
 {
 public:
-    AddUserDialog(SettingsWindow& parent, cutefish::accounts::AccountsManager& manager);
+    AddUserDialog(SettingsWindow& parent, dot::accounts::AccountsManager& manager);
 
 private:
     void update();
     void add();
     void setWaiting(bool waiting);
 
-    cutefish::accounts::AccountsManager& m_manager;
+    dot::accounts::AccountsManager& m_manager;
     Card* m_form;
-    cutefish::ui::TextField* m_name;
-    cutefish::ui::TextField* m_password;
-    cutefish::ui::TextField* m_verify;
+    dot::ui::TextField* m_name;
+    dot::ui::TextField* m_password;
+    dot::ui::TextField* m_verify;
     RowComboBox* m_type;
     Footnote* m_error;
-    cutefish::ui::DialogButton* m_cancel;
-    cutefish::ui::DialogButton* m_add;
+    dot::ui::DialogButton* m_cancel;
+    dot::ui::DialogButton* m_add;
     bool m_waiting = false;
 };
 

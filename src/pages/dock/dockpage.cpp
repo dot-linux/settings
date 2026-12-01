@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "base/i18n.h"
-#include "cutefish/appearance/appearance.h"
+#include "dot/appearance/appearance.h"
 #include "pages/dock/docksettings.h"
 #include "ui/layout.h"
 #include "ui/cell_layout.h"
@@ -22,9 +22,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::appearance::Appearance;
-using cutefish::i18n::tr;
+using namespace dot::ui;
+using dot::appearance::Appearance;
+using dot::i18n::tr;
 
 namespace settings {
 
@@ -222,7 +222,7 @@ private:
 
     DockSettings m_settings;
     Appearance m_appearance;
-    cutefish::base::Subscription m_subscription;
+    dot::base::Subscription m_subscription;
     std::vector<ImageSelectionItem*> m_directions;
     SliderRow* m_glass;
 };

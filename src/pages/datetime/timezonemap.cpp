@@ -17,12 +17,12 @@
 #include "base/file.h"
 #include "base/i18n.h"
 #include "base/locale.h"
-#include "cutefish/timedate/time_date.h"
+#include "dot/timedate/time_date.h"
 
-using namespace cutefish;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trn;
+using namespace dot;
+using dot::i18n::format;
+using dot::i18n::tr;
+using dot::i18n::trn;
 
 namespace settings {
 

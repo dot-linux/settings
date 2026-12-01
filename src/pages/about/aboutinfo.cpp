@@ -14,9 +14,9 @@
 #include "base/i18n.h"
 #include "base/strings.h"
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trNoop;
+using dot::i18n::format;
+using dot::i18n::tr;
+using dot::i18n::trNoop;
 
 namespace settings::about {
 
@@ -89,7 +89,7 @@ static bool isPlaceholder(const std::string& value)
         "o.e.m.",
         "none",
     };
-    const std::string lowered = cutefish::base::strings::toAsciiLower(value);
+    const std::string lowered = dot::base::strings::toAsciiLower(value);
     for (const char* placeholder : placeholders) {
         if (lowered == placeholder)
             return true;
@@ -106,8 +106,8 @@ std::string computerModel(const std::string& vendor, const std::string& family, 
     if (isPlaceholder(vendor))
         return model;
 
-    const std::string vendorWord = cutefish::base::strings::toAsciiLower(vendor.substr(0, vendor.find(' ')));
-    const std::string loweredModel = cutefish::base::strings::toAsciiLower(model);
+    const std::string vendorWord = dot::base::strings::toAsciiLower(vendor.substr(0, vendor.find(' ')));
+    const std::string loweredModel = dot::base::strings::toAsciiLower(model);
     if (loweredModel.starts_with(vendorWord)
         && (loweredModel.size() == vendorWord.size() || loweredModel[vendorWord.size()] == ' '))
         return model;

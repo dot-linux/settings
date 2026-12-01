@@ -18,11 +18,11 @@
 #include "widgets/rowcombobox.h"
 #include "widgets/sections.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trNoop;
-namespace nm = cutefish::networkmanager;
+using namespace dot::ui;
+using dot::i18n::format;
+using dot::i18n::tr;
+using dot::i18n::trNoop;
+namespace nm = dot::networkmanager;
 
 namespace settings::network {
 

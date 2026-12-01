@@ -11,7 +11,7 @@
 
 namespace settings {
 
-// cutefish-services' org.cutefish.Services.SoftwareUpdate: the pending system
+// dot-services' org.dot.Services.SoftwareUpdate: the pending system
 // updates, which the service checks and installs while the session runs.
 // Read asynchronously and kept up to date, so the getters never block.
 class SoftwareUpdate
@@ -62,19 +62,19 @@ public:
 
     // Where the page looks for PackageKit: the system bus, unless a test
     // put its own.
-    static cutefish::base::dbus::Connection* packageKitBus();
-    static void setPackageKitBus(cutefish::base::dbus::Connection* bus);
+    static dot::base::dbus::Connection* packageKitBus();
+    static void setPackageKitBus(dot::base::dbus::Connection* bus);
 
-    cutefish::base::Signal<> changed;
+    dot::base::Signal<> changed;
 
 private:
     void reload();
-    void apply(const cutefish::base::dbus::VariantMap& properties);
+    void apply(const dot::base::dbus::VariantMap& properties);
 
-    cutefish::base::dbus::Proxy m_service;
-    cutefish::base::dbus::NameWatch m_watch;
-    cutefish::base::dbus::Match m_changedMatch;
-    cutefish::base::dbus::PendingCall m_reload;
+    dot::base::dbus::Proxy m_service;
+    dot::base::dbus::NameWatch m_watch;
+    dot::base::dbus::Match m_changedMatch;
+    dot::base::dbus::PendingCall m_reload;
     State m_state = State::Unknown;
     std::vector<Update> m_updates;
     Phase m_phase = Phase::Downloading;

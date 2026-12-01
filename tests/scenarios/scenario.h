@@ -42,14 +42,14 @@ public:
 
     // A driver of the window open over the settings window, such as a
     // dialog, which has the keyboard focus; null while none is open.
-    std::unique_ptr<cutefish::ui::TestDriver> dialog()
+    std::unique_ptr<dot::ui::TestDriver> dialog()
     {
-        cutefish::ui::Window* window = driver.dialog();
+        dot::ui::Window* window = driver.dialog();
         if (!window) {
             ADD_FAILURE() << "no window open over the settings window";
             return nullptr;
         }
-        auto dialog = std::make_unique<cutefish::ui::TestDriver>(*window, scenarioFailure);
+        auto dialog = std::make_unique<dot::ui::TestDriver>(*window, scenarioFailure);
         dialog->setKeyboardFocus(true);
         return dialog;
     }
@@ -58,34 +58,34 @@ private:
     std::unique_ptr<settings::SettingsWindow> m_window;
 
 public:
-    cutefish::ui::TestDriver driver{m_window->window(), scenarioFailure};
+    dot::ui::TestDriver driver{m_window->window(), scenarioFailure};
 };
 
 // A click into the field, then its text selected and typed over.
-inline void replaceText(cutefish::ui::TestDriver& driver, const std::string& name, const std::string& text)
+inline void replaceText(dot::ui::TestDriver& driver, const std::string& name, const std::string& text)
 {
     driver.click(name);
-    driver.typeKey(cutefish::ui::key::letter('a'), cutefish::ui::ControlModifier);
-    driver.typeKey(cutefish::ui::key::BackSpace);
+    driver.typeKey(dot::ui::key::letter('a'), dot::ui::ControlModifier);
+    driver.typeKey(dot::ui::key::BackSpace);
     driver.typeText(text);
 }
 
 // Turns the wheel over the view named `area` until the view named `name`
 // shows whole inside it, as the user scrolls a list or a page to it.
-inline bool scrollTo(cutefish::ui::TestDriver& driver, const std::string& area, const std::string& name)
+inline bool scrollTo(dot::ui::TestDriver& driver, const std::string& area, const std::string& name)
 {
     const auto inside = [&] {
-        const cutefish::ui::RectF frame = driver.frame(area);
-        const cutefish::ui::RectF item = driver.frame(name);
+        const dot::ui::RectF frame = driver.frame(area);
+        const dot::ui::RectF item = driver.frame(name);
         return item.y >= frame.y && item.bottom() <= frame.bottom();
     };
     for (int turn = 0; turn < 40 && !inside(); ++turn) {
         const bool below = driver.frame(name).y > driver.frame(area).y;
-        cutefish::ui::ScrollEvent wheel;
+        dot::ui::ScrollEvent wheel;
         wheel.deltaY = below ? 120 : -120;
         wheel.value120Y = below ? 120 : -120;
         driver.scroll(area, wheel);
-        cutefish::ui::TestDriver::waitFor(inside, std::chrono::milliseconds(100));
+        dot::ui::TestDriver::waitFor(inside, std::chrono::milliseconds(100));
     }
     if (!inside())
         ADD_FAILURE() << "\"" << name << "\" does not scroll into \"" << area << "\"";

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 // ShortcutsModel against a stand-in for the compositor's
-// org.cutefish.Shortcuts1 service.
+// org.dot.Shortcuts1 service.
 
 #include <gtest/gtest.h>
 
@@ -15,7 +15,7 @@
 #include "service_thread.h"
 #include "shortcuts_fake.h"
 
-using namespace cutefish::base;
+using namespace dot::base;
 using namespace settings;
 using settings::testing::FakeShortcuts;
 using settings::testing::ServiceThread;
@@ -30,7 +30,7 @@ struct ShortcutsModelTest : ::testing::Test
     {
         if (!settings::testing::hasSessionBus())
             GTEST_SKIP() << "no session bus";
-        service.emplace("org.cutefish.Shortcuts1",
+        service.emplace("org.dot.Shortcuts1",
                         [this](dbus::Connection& bus) { return settings::testing::serveShortcuts(bus, fake); });
     }
 
@@ -39,7 +39,7 @@ struct ShortcutsModelTest : ::testing::Test
         if (!service)
             return;
         service.reset();
-        settings::testing::waitForNameGone("org.cutefish.Shortcuts1");
+        settings::testing::waitForNameGone("org.dot.Shortcuts1");
     }
 
     FakeShortcuts fake;

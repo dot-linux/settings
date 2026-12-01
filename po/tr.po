@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: cutefish-settings\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Project-Id-Version: dot-settings\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-23 18:28+0800\n"
 "PO-Revision-Date: 2026-11-29 12:00+0800\n"
 "Last-Translator: \n"
@@ -141,8 +141,8 @@ msgid "Pointer acceleration curve"
 msgstr "İşaretçi hızlandırma eğrisi"
 
 #: src/pages/about/licensespage.cpp
-msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/cutefishos/cutefish-compositor."
-msgstr "İşaretçi hızlandırma eğrisinin kaynak kodu Apple Public Source License 2.0 kapsamında https://github.com/cutefishos/cutefish-compositor adresinde bulunabilir."
+msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/dot-linux/dot-compositor."
+msgstr "İşaretçi hızlandırma eğrisinin kaynak kodu Apple Public Source License 2.0 kapsamında https://github.com/dot-linux/dot-compositor adresinde bulunabilir."
 
 #: src/pages/accounts/accountspage.cpp src/window/pagelist.cpp
 msgid "Users"
@@ -1235,8 +1235,8 @@ msgid "Lock Screen"
 msgstr "Ekranı Kilitle"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
-msgid "Hot corners are managed by the Cutefish compositor, which is not running."
-msgstr "Etkin köşeler, çalışmayan Cutefish bileşik yöneticisi tarafından yönetilir."
+msgid "Hot corners are managed by the Dot compositor, which is not running."
+msgstr "Etkin köşeler, çalışmayan Dot bileşik yöneticisi tarafından yönetilir."
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Top left"
@@ -1273,8 +1273,8 @@ msgid "Input method"
 msgstr "Giriş yöntemi"
 
 #: src/pages/keyboard/keyboardpage.cpp
-msgid "Input methods can only be selected in a Cutefish Wayland session."
-msgstr "Giriş yöntemleri yalnızca bir Cutefish Wayland oturumunda seçilebilir."
+msgid "Input methods can only be selected in a Dot Wayland session."
+msgstr "Giriş yöntemleri yalnızca bir Dot Wayland oturumunda seçilebilir."
 
 #: src/pages/keyboard/keyboardpage.cpp
 msgid "The selected input method is not running."
@@ -2045,8 +2045,8 @@ msgid "Computer control"
 msgstr "Bilgisayar denetimi"
 
 #: src/pages/privacy/privacypage.cpp
-msgid "Computer control is managed by the Cutefish compositor, which is not running."
-msgstr "Bilgisayar denetimi, çalışmayan Cutefish bileşik yöneticisi tarafından yönetilir."
+msgid "Computer control is managed by the Dot compositor, which is not running."
+msgstr "Bilgisayar denetimi, çalışmayan Dot bileşik yöneticisi tarafından yönetilir."
 
 #: src/pages/privacy/privacypage.cpp
 msgid "No apps are allowed to control this computer without asking."
@@ -2444,8 +2444,8 @@ msgid "The shortcut could not be changed."
 msgstr "Kısayol değiştirilemedi."
 
 #: src/pages/shortcuts/shortcutspage.cpp
-msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
-msgstr "Klavye kısayolları, çalışmayan Cutefish bileşik yöneticisi tarafından yönetilir."
+msgid "Keyboard shortcuts are managed by the Dot compositor, which is not running."
+msgstr "Klavye kısayolları, çalışmayan Dot bileşik yöneticisi tarafından yönetilir."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2870,7 +2870,7 @@ msgid "license, copyright, source code, open source"
 msgstr "lisans, telif hakkı, kaynak kodu, açık kaynak"
 
 #: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: dot-settings.desktop
 msgid "Settings"
 msgstr "Ayarlar"
 

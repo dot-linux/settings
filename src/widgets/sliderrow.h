@@ -9,11 +9,11 @@
 
 #include "widgets/listrow.h"
 
-namespace cutefish::base {
+namespace dot::base {
 class Timer;
 }
 
-namespace cutefish::ui {
+namespace dot::ui {
 class Slider;
 }
 
@@ -24,20 +24,20 @@ class SliderControls;
 // A slider whose visible track, not its handle's travel, spans its place in a
 // row, as on the Sound page: the track ends where switches and combo boxes
 // do, and the handle overhangs those ends.
-class RowSlider : public cutefish::ui::View
+class RowSlider : public dot::ui::View
 {
 public:
     RowSlider();
 
-    cutefish::ui::Slider* slider() const { return m_slider; }
+    dot::ui::Slider* slider() const { return m_slider; }
 
-    cutefish::ui::SizeF sizeHint() const override;
+    dot::ui::SizeF sizeHint() const override;
 
 protected:
     void layout() override;
 
 private:
-    cutefish::ui::Slider* m_slider;
+    dot::ui::Slider* m_slider;
 };
 
 // A labelled slider row for a list card, with optional end icons, captions
@@ -49,7 +49,7 @@ public:
     ~SliderRow() override;
 
     void setRange(double from, double to);
-    // Snaps to the step on release, as FishUI's slider does by default.
+    // Snaps to the step on release, as DotUI's slider does by default.
     void setStepSize(double step);
     // Ticks under the track, a taller slider, and snapping while dragged.
     void setStepped(bool stepped);
@@ -61,13 +61,13 @@ public:
 
     // Captions flush with the two ends of the track, each under a tick.
     void setCaptions(std::string left, std::string right);
-    // FishUI glyphs at the two ends, inside the same span as a bare slider.
+    // DotUI glyphs at the two ends, inside the same span as a bare slider.
     void setIcons(std::string left, std::string right);
     // 0 to 1 shows a level meter in place of the slider, on the same track;
     // negative shows the slider.
     void setMeterLevel(double level);
 
-    cutefish::ui::Slider* slider() const;
+    dot::ui::Slider* slider() const;
     // The handle is held.
     bool isPressed() const;
 
@@ -79,7 +79,7 @@ protected:
 
 private:
     SliderControls* m_controls;
-    std::unique_ptr<cutefish::base::Timer> m_settle;
+    std::unique_ptr<dot::base::Timer> m_settle;
     bool m_settling = false;
     double m_value = 0;
 };

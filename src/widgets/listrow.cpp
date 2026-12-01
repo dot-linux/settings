@@ -21,7 +21,7 @@
 #include "widgets/card.h"
 #include "widgets/metrics.h"
 
-using namespace cutefish::ui;
+using namespace dot::ui;
 
 namespace settings {
 
@@ -299,7 +299,7 @@ void ListRow::paint(Painter& painter)
     if (m_separatorVisible && !around.last && !(isHighlighted() && unfolded == 0)
         && !(around.next && around.next->isHighlighted())) {
         const double height = geometry().height;
-        // One device pixel at any scale, snapped as FishUI's RoundedRectangle.
+        // One device pixel at any scale, snapped as DotUI's RoundedRectangle.
         const double pixel = 1 / painter.scale();
         painter.drawRoundedRect({metrics::cardHorizontalPadding, height - pixel,
                                  width - 2 * metrics::cardHorizontalPadding, pixel},

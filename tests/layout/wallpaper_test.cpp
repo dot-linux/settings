@@ -12,7 +12,7 @@
 #include "ui/test_input.h"
 #include "ui/window.h"
 
-using namespace cutefish::ui;
+using namespace dot::ui;
 using namespace settings;
 
 TEST(WallpaperGrid, AddsAColumnOnceEveryColumnCanBe128Wide)

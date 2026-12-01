@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace cutefish::ui;
+using namespace dot::ui;
 
 namespace settings {
 

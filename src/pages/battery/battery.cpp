@@ -13,15 +13,15 @@
 #include "base/i18n.h"
 #include "base/paths.h"
 #include "base/settings.h"
-#include "cutefish/upower/battery_status.h"
-#include "cutefish/upower/device.h"
+#include "dot/upower/battery_status.h"
+#include "dot/upower/device.h"
 #include "pages/battery/timeformat.h"
 #include "window/options.h"
 
-using namespace cutefish;
-using namespace cutefish::base;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using namespace dot;
+using namespace dot::base;
+using dot::i18n::format;
+using dot::i18n::tr;
 
 namespace settings {
 
@@ -157,7 +157,7 @@ bool Battery::showPercent() const
     if (m_mock)
         return true;
 
-    Settings settings(paths::cutefishConfig("shell"));
+    Settings settings(paths::dotConfig("shell"));
     return settings.boolValue("MenuBar/BatteryPercentage", false);
 }
 
@@ -166,7 +166,7 @@ void Battery::setPercentEnabled(bool enabled)
     if (m_mock)
         return;
 
-    dbus::Proxy(dbus::Connection::session(), "org.cutefish.MenuBar", "/MenuBar", "org.cutefish.MenuBar")
+    dbus::Proxy(dbus::Connection::session(), "org.dot.MenuBar", "/MenuBar", "org.dot.MenuBar")
             .send("setBatteryPercentage", enabled);
 }
 

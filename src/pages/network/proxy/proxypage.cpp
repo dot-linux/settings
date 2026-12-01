@@ -21,8 +21,8 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
+using namespace dot::ui;
+using dot::i18n::tr;
 
 namespace settings::network {
 
@@ -41,7 +41,7 @@ public:
 protected:
     void paint(Painter& painter) override
     {
-        // FishUI's Separator: a RoundedRectangle one device pixel high, centred.
+        // DotUI's Separator: a RoundedRectangle one device pixel high, centred.
         const double height = 1 / painter.scale();
         painter.drawRoundedRect({0, rounding::centeredStart(geometry().height, height), geometry().width, height}, {},
                                 color(ColorId::Separator));
@@ -270,7 +270,7 @@ private:
 
     NetworkProxy m_proxy;
     FileChooser m_fileChooser;
-    cutefish::base::Subscription m_subscription;
+    dot::base::Subscription m_subscription;
     ButtonGroup m_modes;
     bool m_needSave = false;
     bool m_saving = false;

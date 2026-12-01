@@ -8,9 +8,9 @@
 #include <vector>
 
 #include "base/i18n.h"
-#include "cutefish/audio/audio_model.h"
-#include "cutefish/audio/backend.h"
-#include "cutefish/audio/volume_monitor.h"
+#include "dot/audio/audio_model.h"
+#include "dot/audio/backend.h"
+#include "dot/audio/volume_monitor.h"
 #include "base/signal.h"
 #include "ui/button.h"
 #include "ui/icon.h"
@@ -25,12 +25,12 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace cutefish;
-using namespace cutefish::audio;
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trc;
+using namespace dot;
+using namespace dot::audio;
+using namespace dot::ui;
+using dot::i18n::format;
+using dot::i18n::tr;
+using dot::i18n::trc;
 
 namespace settings {
 

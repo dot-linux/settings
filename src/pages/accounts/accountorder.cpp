@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-using namespace cutefish;
+using namespace dot;
 
 namespace settings {
 

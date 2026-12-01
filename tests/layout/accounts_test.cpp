@@ -6,8 +6,8 @@
 #include <memory>
 #include <string>
 
-#include "cutefish/accounts/account_picture.h"
-#include "cutefish/accounts/user_account.h"
+#include "dot/accounts/account_picture.h"
+#include "dot/accounts/user_account.h"
 #include "pages/accounts/userrow.h"
 #include "service_thread.h"
 #include "ui/image_view.h"
@@ -17,8 +17,8 @@
 #include "widgets/card.h"
 #include "widgets/iconbutton.h"
 
-using namespace cutefish;
-using namespace cutefish::ui;
+using namespace dot;
+using namespace dot::ui;
 using namespace settings;
 
 namespace {

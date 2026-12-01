@@ -9,10 +9,10 @@
 #include "base/i18n.h"
 #include "base/signal.h"
 #include "pages/power/powersettings.h"
-#include "cutefish/powerprofiles/power_profiles.h"
+#include "dot/powerprofiles/power_profiles.h"
 #include "ui/layout.h"
 #include "ui/cell_layout.h"
-#include "cutefish/upower/battery_status.h"
+#include "dot/upower/battery_status.h"
 #include "widgets/card.h"
 #include "widgets/imageselectionitem.h"
 #include "widgets/listrow.h"
@@ -25,11 +25,11 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
-using cutefish::i18n::trn;
-using cutefish::i18n::trNoop;
+using namespace dot;
+using namespace dot::ui;
+using dot::i18n::tr;
+using dot::i18n::trn;
+using dot::i18n::trNoop;
 
 namespace settings {
 

@@ -22,9 +22,9 @@
 #include "widgets/searchfield.h"
 #include "widgets/sections.h"
 
-using namespace cutefish;
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
+using namespace dot;
+using namespace dot::ui;
+using dot::i18n::tr;
 
 namespace settings {
 

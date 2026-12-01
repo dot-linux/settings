@@ -18,9 +18,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using namespace dot::ui;
+using dot::i18n::format;
+using dot::i18n::tr;
 
 namespace settings {
 
@@ -45,7 +45,7 @@ public:
         Picture* logo = brand->addChild<Picture>(dataPath("images/logo.svg"));
         logo->setLayoutHints({.preferredWidth = 140, .preferredHeight = 72,
                               .horizontalAlignment = Alignment::Center, .verticalAlignment = Alignment::Start});
-        Label* name = brand->addChild<Label>("Cutefish");
+        Label* name = brand->addChild<Label>("Dot");
         name->setFontSize(metrics::points(22));
         name->setWeight(700);
         name->setColor(Color::rgb(0x3385FF));
@@ -133,7 +133,7 @@ private:
     ListRow* m_nameRow;
     TextField* m_name;
     bool m_selectOnFinish = false;
-    cutefish::base::Subscription m_nameChanged;
+    dot::base::Subscription m_nameChanged;
 };
 
 } // namespace

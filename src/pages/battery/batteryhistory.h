@@ -11,7 +11,7 @@
 
 #include "base/dbus.h"
 #include "base/signal.h"
-#include "cutefish/upower/device.h"
+#include "dot/upower/device.h"
 
 namespace settings {
 
@@ -50,35 +50,35 @@ public:
     const Query& query() const { return m_query; }
 
     // Empty until the first answer arrives.
-    const std::vector<cutefish::upower::HistorySample>& samples() const { return m_samples; }
-    cutefish::base::Signal<> samplesChanged;
+    const std::vector<dot::upower::HistorySample>& samples() const { return m_samples; }
+    dot::base::Signal<> samplesChanged;
 
     // The samples to plot from UPower's answers: the span's samples, newest
     // first, and the whole history when it came, over `duration` seconds up
     // to `now`.
-    static std::vector<cutefish::upower::HistorySample> plotted(
-            const std::vector<cutefish::upower::HistorySample>& window,
-            const std::optional<std::vector<cutefish::upower::HistorySample>>& all, uint32_t now,
+    static std::vector<dot::upower::HistorySample> plotted(
+            const std::vector<dot::upower::HistorySample>& window,
+            const std::optional<std::vector<dot::upower::HistorySample>>& all, uint32_t now,
             uint32_t duration);
 
 private:
     struct Answers {
-        std::optional<std::vector<cutefish::upower::HistorySample>> window;
-        std::optional<std::vector<cutefish::upower::HistorySample>> all;
+        std::optional<std::vector<dot::upower::HistorySample>> window;
+        std::optional<std::vector<dot::upower::HistorySample>> all;
         int outstanding = 2;
     };
 
     void request();
     void answered(const std::shared_ptr<Answers>& answers);
-    std::vector<cutefish::upower::HistorySample> mockSamples() const;
+    std::vector<dot::upower::HistorySample> mockSamples() const;
 
     Query m_query;
     bool m_loaded = false;
-    std::unique_ptr<cutefish::upower::Device> m_device;
-    std::vector<cutefish::upower::HistorySample> m_samples;
+    std::unique_ptr<dot::upower::Device> m_device;
+    std::vector<dot::upower::HistorySample> m_samples;
     std::shared_ptr<Answers> m_answers;
-    cutefish::base::dbus::PendingCall m_windowCall;
-    cutefish::base::dbus::PendingCall m_allCall;
+    dot::base::dbus::PendingCall m_windowCall;
+    dot::base::dbus::PendingCall m_allCall;
 };
 
 } // namespace settings
