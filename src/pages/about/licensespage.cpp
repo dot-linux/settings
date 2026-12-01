@@ -26,6 +26,9 @@ public:
         dotCard->addChild<InfoRow>(tr("Desktop and applications"), "BSD-3-Clause")->setName("licenses:notice");
         dot->addChild<Footnote>(tr("Terminal and the icon theme are under the GNU General Public License 3.0."))
                 ->setName("licenses:footnote");
+        dot->addChild<Footnote>(tr("Dot is based on Cutefish, Copyright 2026 Reion Wong, "
+                                   "https://github.com/cutefishos. Dot is not affiliated with Cutefish."))
+                ->setName("licenses:attribution");
 
         Section* compositor = content()->addChild<Section>(tr("Compositor"));
         Card* compositorCard = compositor->addChild<Card>(Card::Style::List);
